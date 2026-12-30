@@ -9,3 +9,5 @@ mod font;
 mod hardware;
 #[cfg(target_os = "none")]
 pub use hardware::*;
+#[cfg(all(target_os = "none", feature = "rs485"))]
+pub mod rs485;

@@ -9,8 +9,12 @@ repository = "https://github.com/PolyglotOpenstreetmap/dn33c08-rs"
 [features]
 rp2040 = ["embassy-rp/rp2040"]
 rp235xa = ["embassy-rp/rp235xa"]
+# The RS-485 port. Needs an embassy-time driver, such as embassy-rp's "time-driver" feature.
+rs485 = ["embassy-rp/unstable-pac", "dep:embassy-time", "dep:embedded-io-async"]
 
 # Only for the chip, so the font can be tested on the PC.
 [target.'cfg(target_os = "none")'.dependencies]
 cortex-m = "0.7.7"
 embassy-rp = "0.10.0"
+embassy-time = { version = "0.5.1", optional = true }
+embedded-io-async = { version = "0.7", optional = true }
