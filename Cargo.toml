@@ -1,0 +1,16 @@
+[package]
+name = "dn33c08"
+version = "0.1.0"
+edition = "2024"
+description = "Board support for the DN33C08 8-relay board with a Pico W or Pico 2 W"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/PolyglotOpenstreetmap/dn33c08-rs"
+
+[features]
+rp2040 = ["embassy-rp/rp2040"]
+rp235xa = ["embassy-rp/rp235xa"]
+
+# Only for the chip, so the font can be tested on the PC.
+[target.'cfg(target_os = "none")'.dependencies]
+cortex-m = "0.7.7"
+embassy-rp = "0.10.0"
